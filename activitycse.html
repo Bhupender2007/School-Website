@@ -1,0 +1,713 @@
+\<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Army Public School - Welcome to Excellence in Education</title>
+    <style>
+        /* ===== UNIVERSAL STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* ===== HEADER STYLES ===== */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .school-name {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .school-name span {
+            color: #ffd89b;
+        }
+
+        /* Navigation Menu */
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 0;
+        }
+
+        nav a:hover {
+            color: #ffd89b;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: 0;
+            left: 0;
+            background: #ffd89b;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* ===== MAIN SECTIONS ===== */
+        .section {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .section-title {
+            font-size: 42px;
+            color: white;
+            text-align: center;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #ffd89b, #ff6b6b);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* ===== HOME SECTION ===== */
+        #home {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.9), rgba(118, 75, 162, 0.9)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="0.5" opacity="0.1"/></pattern></defs><rect width="1200" height="400" fill="url(%23grid)"/></svg>');
+            border-radius: 15px;
+            padding: 80px 40px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            margin-bottom: 40px;
+        }
+
+        .welcome-message {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            animation: bounceIn 1s ease-out;
+        }
+
+        .welcome-subtitle {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #ffd89b, #ff6b6b);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            margin: 10px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .cta-button:active {
+            transform: translateY(-1px);
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        #about {
+            background: white;
+            border-radius: 15px;
+            padding: 50px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            margin-bottom: 60px;
+        }
+
+        .about-content {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #555;
+            text-align: justify;
+        }
+
+        .about-content p {
+            margin-bottom: 20px;
+        }
+
+        /* ===== COURSES SECTION ===== */
+        #courses {
+            margin-bottom: 60px;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-left: 5px solid #667eea;
+            cursor: pointer;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            border-left-color: #ff6b6b;
+        }
+
+        .course-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .course-title {
+            font-size: 24px;
+            color: #667eea;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .course-description {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* ===== CONTACT SECTION ===== */
+        #contact {
+            background: white;
+            border-radius: 15px;
+            padding: 50px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            margin-bottom: 60px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.2);
+            transform: scale(1.02);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .submit-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .error-message {
+            color: #ff6b6b;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+        }
+
+        footer p {
+            margin: 10px 0;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 15px;
+                justify-content: center;
+            }
+
+            .welcome-message {
+                font-size: 32px;
+            }
+
+            .welcome-subtitle {
+                font-size: 16px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            #home {
+                padding: 50px 20px;
+            }
+
+            #about,
+            #contact {
+                padding: 30px 20px;
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .school-name {
+                font-size: 22px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .school-name {
+                font-size: 18px;
+            }
+
+            nav a {
+                font-size: 14px;
+            }
+
+            .welcome-message {
+                font-size: 24px;
+            }
+
+            .cta-button {
+                padding: 12px 30px;
+                font-size: 16px;
+            }
+        }
+
+        /* Hidden section by default */
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="header-container">
+            <div class="school-name">
+                🎓 Army Public <span>School</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home" onclick="showSection('home')">Home</a></li>
+                    <li><a href="#about" onclick="showSection('about')">About</a></li>
+                    <li><a href="#courses" onclick="showSection('courses')">Courses</a></li>
+                    <li><a href="#contact" onclick="showSection('contact')">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== HOME SECTION ===== -->
+    <section id="home" class="section active">
+        <div class="welcome-message">🌟 Welcome to Army Public School! 🌟</div>
+        <div class="welcome-subtitle">Empowering minds, Building futures, Inspiring greatness</div>
+        <button class="cta-button" onclick="showWelcomeAlert()">👋 Say Hello to Our School</button>
+        <button class="cta-button" onclick="showSection('courses')">📚 Explore Our Courses</button>
+    </section>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <section id="about" class="section">
+        <h2 class="section-title">About Our School</h2>
+        <div class="about-content">
+            <p>
+                Welcome to Army Public School, where we believe in nurturing young minds and fostering a love for 
+                learning. Established with a vision to provide quality education to every student, our school 
+                is committed to excellence in academics and personal development.
+            </p>
+            <p>
+                Our dedicated team of educators is passionate about creating an inspiring learning environment 
+                where students can flourish. We combine traditional teaching methods with modern educational 
+                technology to ensure our students are well-prepared for the challenges of the future.
+            </p>
+            <p>
+                With state-of-the-art facilities, experienced faculty, and a student-centric approach, we pride 
+                ourselves on delivering comprehensive education that goes beyond textbooks. Our goal is to 
+                develop confident, creative, and compassionate individuals who can make a positive impact on society.
+            </p>
+        </div>
+    </section>
+
+    <!-- ===== COURSES SECTION ===== -->
+    <section id="courses" class="section">
+        <h2 class="section-title">Our Popular Courses</h2>
+        <div class="courses-grid">
+            <div class="course-card">
+                <div class="course-icon">📖</div>
+                <div class="course-title">English & Literature</div>
+                <div class="course-description">
+                    Develop strong communication skills through reading, writing, and literary analysis. 
+                    Learn to express yourself effectively and appreciate great works of literature.
+                </div>
+            </div>
+
+            <div class="course-card">
+                <div class="course-icon">🔬</div>
+                <div class="course-title">Science & Technology</div>
+                <div class="course-description">
+                    Explore the wonders of physics, chemistry, and biology through hands-on experiments 
+                    and modern lab facilities. Discover how science shapes our world.
+                </div>
+            </div>
+
+            <div class="course-card">
+                <div class="course-icon">🧮</div>
+                <div class="course-title">Mathematics & Logic</div>
+                <div class="course-description">
+                    Master essential mathematical concepts and problem-solving skills. From basic arithmetic 
+                    to advanced calculus, we help you understand numbers and their applications.
+                </div>
+            </div>
+
+            <div class="course-card">
+                <div class="course-icon">🌍</div>
+                <div class="course-title">Social Studies</div>
+                <div class="course-description">
+                    Learn about history, geography, and culture. Understand the world around you and 
+                    develop critical thinking about social issues and global perspectives.
+                </div>
+            </div>
+
+            <div class="course-card">
+                <div class="course-icon">🎨</div>
+                <div class="course-title">Arts & Creativity</div>
+                <div class="course-description">
+                    Unleash your creative potential through painting, drawing, music, and drama. 
+                    Express yourself and discover your artistic talents.
+                </div>
+            </div>
+
+            <div class="course-card">
+                <div class="course-icon">💻</div>
+                <div class="course-title">Computer Science</div>
+                <div class="course-description">
+                    Learn coding, web development, and digital literacy. Prepare for the digital age 
+                    with practical programming skills and tech knowledge.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section id="contact" class="section">
+        <h2 class="section-title">Get In Touch</h2>
+        <form id="contactForm" onsubmit="validateForm(event)">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" placeholder="Enter your full name" required>
+                <div class="error-message" id="nameError">Please enter your name</div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="Enter your email address" required>
+                <div class="error-message" id="emailError">Please enter a valid email address</div>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" placeholder="Write your message here..." required></textarea>
+                <div class="error-message" id="messageError">Please enter a message</div>
+            </div>
+
+            <button type="submit" class="submit-button">📤 Send Message</button>
+        </form>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <p>&copy; 2026 Army Public School. All rights reserved.</p>
+        <p>📧 Email: info@armypublicschool.edu | 📞 Phone: +1 (555) 123-4567</p>
+        <p>Building Tomorrow's Leaders Today ✨</p>
+    </footer>
+
+    <script>
+        // ===== SECTION NAVIGATION =====
+        // Function to show specific section and hide others
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show selected section
+            const selectedSection = document.getElementById(sectionId);
+            if (selectedSection) {
+                selectedSection.classList.add('active');
+                // Smooth scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // ===== FORM VALIDATION =====
+        // Function to validate the contact form
+        function validateForm(event) {
+            event.preventDefault(); // Prevent default form submission
+
+            // Get form values
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            // Reset error messages
+            hideAllErrors();
+
+            // Flag for validation
+            let isValid = true;
+
+            // Validate name (not empty)
+            if (name === '') {
+                showError('nameError');
+                isValid = false;
+            }
+
+            // Validate email (proper format)
+            if (!isValidEmail(email)) {
+                showError('emailError');
+                isValid = false;
+            }
+
+            // Validate message (not empty)
+            if (message === '') {
+                showError('messageError');
+                isValid = false;
+            }
+
+            // If all validations pass, show success message
+            if (isValid) {
+                showSuccessAlert(name);
+                resetForm();
+            }
+        }
+
+        // Function to check if email is valid
+        function isValidEmail(email) {
+            // Regular expression for email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        // Function to display error messages
+        function showError(elementId) {
+            const errorElement = document.getElementById(elementId);
+            errorElement.style.display = 'block';
+        }
+
+        // Function to hide all error messages
+        function hideAllErrors() {
+            const errorElements = document.querySelectorAll('.error-message');
+            errorElements.forEach(error => {
+                error.style.display = 'none';
+            });
+        }
+
+        // Function to show success message
+        function showSuccessAlert(name) {
+            alert(`🎉 Thank you, ${name}! \n\nYour message has been sent successfully! 📨\n\nWe'll get back to you soon. 😊`);
+        }
+
+        // Function to reset form fields
+        function resetForm() {
+            document.getElementById('contactForm').reset();
+        }
+
+        // ===== INTERACTIVE FEATURE =====
+        // Function to show welcome alert
+        function showWelcomeAlert() {
+            const welcomeMessage = `
+👋 WELCOME TO ARMY PUBLIC SCHOOL! 👋
+
+We're thrilled to have you here! 🌟
+
+📚 Quality Education
+👨‍🏫 Experienced Faculty
+🔬 Modern Facilities
+💡 Innovative Teaching Methods
+🏆 Excellence in Every Endeavor
+
+Start your learning journey with us today!
+Transform your future through education.
+
+Let's grow together! 🚀
+            `;
+            alert(welcomeMessage);
+        }
+
+        // ===== PAGE INITIALIZATION =====
+        // Show home section when page loads
+        window.addEventListener('load', function() {
+            showSection('home');
+            console.log('✅ Army Public School Website Loaded Successfully!');
+            console.log('🎓 Welcome to our innovative school website platform!');
+        });
+
+        // ===== KEYBOARD NAVIGATION =====
+        // Allow keyboard shortcuts for navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.ctrlKey || event.metaKey) {
+                switch(event.key) {
+                    case '1': showSection('home'); break;
+                    case '2': showSection('about'); break;
+                    case '3': showSection('courses'); break;
+                    case '4': showSection('contact'); break;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
